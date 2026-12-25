@@ -168,6 +168,33 @@ function SearchBox({ onPick }) {
   const [err, setErr] = useState("");
   const boxRef = useRef(null);
 
+  async function submit(e) {
+    e.preventDefault();
+    const q = query.trim();
+    if (q.length < 2) {
+      setErr("Type at least 2 characters.");
+      return;
+    }
+    setBusy(true);
+    setErr("");
+    try {
+      const list = await searchPlaces(q);
+      setResults(list);
+      if (list.length === 0) {
+        setErr("No city found — check the spelling.");
+      } else if (list.length === 1) {
+        onPick(list[0]);
+        setQuery("");
+        setResults([]);
+      }
+    } catch (e2) {
+      setResults([]);
+      setErr(e2.message || "Search failed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   useEffect(() => {
     const q = query.trim();
     if (q.length < 2) {
@@ -200,13 +227,16 @@ function SearchBox({ onPick }) {
   }, []);
 
   return (
-    <div className="search-box" ref={boxRef}>
+    <form className="search-box" ref={boxRef} onSubmit={submit}>
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search a city — e.g. Bhopal"
         aria-label="Search a city"
       />
+      <button type="submit" className="search-btn" aria-label="Search">
+        Search
+      </button>
       {busy && <span className="search-spinner" aria-label="Searching" />}
 
       {results.length > 0 && (
@@ -231,7 +261,7 @@ function SearchBox({ onPick }) {
         </ul>
       )}
       {err && <div className="search-err small">{err}</div>}
-    </div>
+    </form>
   );
 }
 
@@ -336,6 +366,15 @@ export default function App() {
           <button className={unit === "f" ? "on" : ""} onClick={() => setUnit("f")}>°F</button>
         </div>
       </header>
+
+      <div className="popular-row">
+        <span className="muted small">Popular:</span>
+        {POPULAR.map((p) => (
+          <button key={p.name} className="chip-btn" onClick={() => pickPlace(p)}>
+            {p.name}
+          </button>
+        ))}
+      </div>
 
       {saved.length > 0 && (
         <div className="saved-row">
