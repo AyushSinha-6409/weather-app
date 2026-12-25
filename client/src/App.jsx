@@ -401,7 +401,18 @@ export default function App() {
         </section>
       )}
 
-      {place && loading && <div className="card loading">Loading weather for {place.name}…</div>}
+      {place && loading && (
+        <div className="card skeleton" aria-label="Loading weather">
+          <div className="sk-line sk-title" />
+          <div className="sk-line sk-temp" />
+          <div className="sk-line sk-sub" />
+          <div className="sk-row">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <span className="sk-box" key={i} />
+            ))}
+          </div>
+        </div>
+      )}
 
       {place && error && !loading && (
         <div className="card error-card">

@@ -220,3 +220,88 @@ button { font-family: inherit; }
   .search-btn { padding: 10px 14px; }
   .search-spinner { right: 88px; }
 }
+
+/* ------------------------------ finishing polish ------------------------------ */
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes sunSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to { background-position: 400px 0; }
+}
+
+@keyframes tempIn {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.current { animation: cardIn .45s cubic-bezier(.2, .7, .2, 1) both; }
+.current .condition svg { animation: iconFloat 3.6s ease-in-out infinite; }
+.current .temp-big { animation: tempIn .5s cubic-bezier(.2, .7, .2, 1) both; }
+
+.landing .sun-glow { animation: drift 14s ease-in-out infinite alternate, sunSpin 60s linear infinite; }
+.feature svg { animation: iconFloat 4s ease-in-out infinite; }
+.feature:nth-child(2) svg { animation-delay: .4s; }
+.feature:nth-child(3) svg { animation-delay: .8s; }
+
+.card { transition: box-shadow .25s ease, transform .25s ease; }
+.card:hover { box-shadow: 0 12px 30px rgba(15, 43, 107, .10); transform: translateY(-2px); }
+
+.chip-btn { transition: background .2s ease, transform .15s ease, box-shadow .2s ease; }
+.chip-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(29, 78, 216, .14); }
+.chip-btn:active { transform: scale(.96); }
+
+.search-btn { position: relative; overflow: hidden; }
+.search-btn::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
+  transform: skewX(-20deg);
+  animation: sweep 3.2s ease-in-out infinite;
+}
+@keyframes sweep {
+  0%, 70% { left: -60%; }
+  100% { left: 130%; }
+}
+
+.hour { transition: transform .2s ease, background .2s ease; }
+.hour:hover { transform: translateY(-2px); background: var(--blue-soft); }
+.daily li { transition: background .2s ease; border-radius: 8px; }
+.daily li:hover { background: #f4f8fd; }
+
+.skeleton { animation: cardIn .3s ease both; }
+.sk-line, .sk-box {
+  background: linear-gradient(90deg, #e6eef8 25%, #f4f9ff 37%, #e6eef8 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.3s linear infinite;
+  border-radius: 8px;
+}
+.sk-title { width: 40%; height: 16px; margin-bottom: 12px; }
+.sk-temp { width: 30%; height: 56px; margin-bottom: 12px; }
+.sk-sub { width: 55%; height: 12px; margin-bottom: 18px; }
+.sk-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.sk-box { height: 56px; border-radius: 10px; }
+
+.suggestions { animation: cardIn .2s ease both; }
+.empty { animation: cardIn .35s ease both; }
+.saved-row .chip-btn { animation: cardIn .25s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
