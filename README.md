@@ -79,7 +79,7 @@ Open it in a browser, or publish it with GitHub Pages:
 
 **Settings → Pages → Source: Deploy from a branch → Branch: `main`, folder: `/docs` → Save**
 
-Your site is then live at `https://<username>.github.io/weather-app/`.
+Your site is then live at `https://ayushsinha-6409.github.io/weather-app/`.
 
 ## License
 
